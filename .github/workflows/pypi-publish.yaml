@@ -40,8 +40,8 @@ jobs:
         run: uv build
 
       - name: Publish package
-        # # Only publish when a release is published
-        # if: github.event_name == 'release'
+        # Only publish when a release is published
+        if: github.event_name == 'release'
         run: uv publish
         env:
           UV_PUBLISH_TOKEN: ${{ secrets.UV_PUBLISH_TOKEN }}
