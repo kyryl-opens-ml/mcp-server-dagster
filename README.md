@@ -8,7 +8,7 @@ A Model Context Protocol server that enables AI agents to interact with Dagster 
 
 Read our [launch post](https://kyrylai.com/2025/04/09/orchestrate-your-data-via-llms-meet-the-dagster-mcp-server/) to learn more.
 
-[![PyPI version](https://badge.fury.io/py/mcp-repl.svg)](https://pypi.org/project/mcp-server-dagster/)
+[![PyPI version](https://badge.fury.io/py/mcp-server-dagster.svg)](https://pypi.org/project/mcp-server-dagster/)
 [![Tests](https://github.com/kyryl-opens-ml/mcp-server-dagster/actions/workflows/pypi-publish.yaml/badge.svg)](https://github.com/kyryl-opens-ml/mcp-server-dagster/actions/workflows/pypi-publish.yaml)
 
 
@@ -33,7 +33,6 @@ The server implements several tools for Dagster interaction:
 The server connects to Dagster using these defaults:
 - GraphQL endpoint: `http://localhost:3000/graphql`
 - Transport: SSE (Server-Sent Events)
-- Dependencies: `httpx`
 
 ## Quickstart
 
