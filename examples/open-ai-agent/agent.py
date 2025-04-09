@@ -5,9 +5,8 @@ from agents.mcp import MCPServerSse
 
 
 async def main():
-    # Create a conversation history list to maintain context
     conversation_history = []
-    
+
     async with MCPServerSse(
         name="Dagster MCP Server",
         params={
@@ -16,7 +15,7 @@ async def main():
     ) as server:
         tools = await server.list_tools()
         print(f"Available tools: {[x.name for x in tools]}")
-    
+
         agent = Agent(
             name="Dagster Explorer",
             instructions="""You are a Data Engineering Assistant specializing in Dagster workflows.
@@ -33,21 +32,21 @@ Always confirm actions before materializing assets or launching jobs.""",
 
         while True:
             user_input = input("\nEnter your question (or 'exit' to quit): ")
-            if user_input.lower() == 'exit':
+            if user_input.lower() == "exit":
                 break
-            
-            # Include conversation history in the input
+
             if conversation_history:
                 context = "\n".join(conversation_history)
-                full_input = f"Previous conversation:\n{context}\n\nNew question: {user_input}"
+                full_input = (
+                    f"Previous conversation:\n{context}\n\nNew question: {user_input}"
+                )
             else:
                 full_input = user_input
-                
+
             print("\nProcessing your request...")
             result = await Runner.run(starting_agent=agent, input=full_input)
             print(f"\nResponse: {result.final_output}")
-            
-            # Update conversation history
+
             conversation_history.append(f"User: {user_input}")
             conversation_history.append(f"Assistant: {result.final_output}")
 

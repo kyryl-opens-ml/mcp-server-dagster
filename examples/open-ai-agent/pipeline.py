@@ -10,13 +10,17 @@ def country_populations() -> DataFrame:
     df["change"] = df["change"].str.rstrip("%").str.replace("−", "-").astype("float")
     return df
 
+
 @asset
 def continent_change_model(country_populations: DataFrame) -> LinearRegression:
     data = country_populations.dropna(subset=["change"])
     return LinearRegression().fit(get_dummies(data[["continent"]]), data["change"])
 
+
 @asset
-def continent_stats(country_populations: DataFrame, continent_change_model: LinearRegression) -> DataFrame:
+def continent_stats(
+    country_populations: DataFrame, continent_change_model: LinearRegression
+) -> DataFrame:
     result = country_populations.groupby("continent").sum()
     result["pop_change_factor"] = continent_change_model.coef_
     return result
