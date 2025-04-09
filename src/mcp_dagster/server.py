@@ -1,7 +1,9 @@
-from mcp.server.fastmcp import FastMCP
-import httpx
 import json
-from typing import Dict, Optional, Any, List, Union
+from typing import Any, Dict, List, Optional, Union
+
+import httpx
+from mcp.server.fastmcp import FastMCP
+
 
 class DagsterGraphqlClient:
     """Client for interacting with Dagster GraphQL API"""

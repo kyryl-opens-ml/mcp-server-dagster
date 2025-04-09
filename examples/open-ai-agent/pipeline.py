@@ -1,6 +1,7 @@
 from dagster import asset
-from pandas import DataFrame, read_html, get_dummies
+from pandas import DataFrame, get_dummies, read_html
 from sklearn.linear_model import LinearRegression
+
 
 @asset
 def country_populations() -> DataFrame:
