@@ -488,11 +488,7 @@ class DagsterGraphqlClient:
         return formatted_asset
 
 
-mcp = FastMCP(
-    "Dagster Explorer",
-    description="A simple MCP server for Dagster",
-    dependencies=["httpx"],
-)
+mcp = FastMCP("Dagster Explorer")
 dagster_client = DagsterGraphqlClient()
 
 
