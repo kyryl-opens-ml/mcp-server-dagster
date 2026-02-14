@@ -5,11 +5,15 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 
 
-class DagsterGraphqlClient:
-    """Client for interacting with Dagster GraphQL API"""
+import os
 
-    def __init__(self, graphql_url: str = "http://localhost:3000/graphql"):
-        self.graphql_url = graphql_url
+class DagsterGraphqlClient:
+    def __init__(self, graphql_url: str = None):
+        self.graphql_url = graphql_url or os.getenv(
+            "DAGSTER_GRAPHQL_URL", 
+            "http://localhost:3000/graphql"
+        )
+
 
     async def execute_graphql(
         self, query: str, variables: Optional[Dict[str, Any]] = None
@@ -488,11 +492,7 @@ class DagsterGraphqlClient:
         return formatted_asset
 
 
-mcp = FastMCP(
-    "Dagster Explorer",
-    description="A simple MCP server for Dagster",
-    dependencies=["httpx"],
-)
+mcp = FastMCP("Dagster Explorer")
 dagster_client = DagsterGraphqlClient()
 
 
